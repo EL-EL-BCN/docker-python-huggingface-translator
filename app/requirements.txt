@@ -1,0 +1,10 @@
+flask
+transformers
+torch
+sentencepiece
+protobuf
+huggingface-hub
+beautifulsoup4
+gunicorn
+ctranslate2
+pyonmttok

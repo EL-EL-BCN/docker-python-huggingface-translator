@@ -1,0 +1,31 @@
+services:
+  translator:
+    build: .
+    image: translator:local
+    user: "${UID}:${GID}"
+    env_file:
+      - .env
+    environment:
+      - HF_HOME=/models
+      - TRANSFORMERS_CACHE=/models
+      - HF_TOKEN=${HF_TOKEN}
+      - HUGGINGFACE_TOKEN=${HF_TOKEN}
+      - HF_HUB_TOKEN=${HF_TOKEN}
+      - OMP_NUM_THREADS=2
+    volumes:
+      - translator_models:/models
+      - ./app:/app
+      - ~/.huggingface:/root/.huggingface:ro
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:5100/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    ports:
+      - "127.0.0.1:5100:5100"
+
+volumes:
+  translator_models:
+
